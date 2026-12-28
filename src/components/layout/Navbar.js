@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import BrandMark from "@/components/ui/BrandMark";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { navLinks, site } from "@/data/site";
+import { navLinks, profile } from "@/data/portfolio";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,12 +43,12 @@ export default function Navbar() {
               className="flex items-center gap-2.5 rounded-control font-display font-medium tracking-tight whitespace-nowrap md:text-[1.0625rem]"
             >
               <BrandMark className="size-6" />
-              {site.name}
+              {profile.name}
             </a>
 
             <div className="flex items-center gap-1 md:gap-5">
               <nav aria-label="Main" className="hidden md:block">
-                <ul className="flex items-center gap-6 lg:gap-8">
+                <ul className="flex items-center gap-5 lg:gap-8">
                   {navLinks.map((link) => (
                     <li key={link.href}>
                       <a

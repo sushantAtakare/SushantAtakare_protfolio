@@ -31,9 +31,8 @@
   }
 
   /* Clears the fixed navbar when jumping to an anchor. */
-  section[id],
-  footer[id] {
-    scroll-margin-top: 5rem;
+  section[id] {
+    scroll-margin-top: 1rem;
   }
 
   :focus-visible {
@@ -52,7 +51,23 @@
   width: 100%;
   max-width: 88rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: var(--gutter);
+}
+
+/* A stretch of the ScrollPath route. Give it a position and a height. */
+@utility path-lane {
+  pointer-events: none;
+  visibility: hidden;
+  width: 0;
+}
+
+/* The inverted copy of the text in SpotlightText. */
+@utility spotlight-layer {
+  mask-image: radial-gradient(
+    circle var(--spot-radius, 0px) at var(--spot-x, 0px) var(--spot-y, 0px),
+    #000 calc(100% - 5px),
+    transparent 100%
+  );
 }
 
 @utility glass {
@@ -89,6 +104,57 @@
   &:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+}
+
+/* Accent parts of the project artwork, brighter while the project is hovered. */
+.art-accent {
+  fill: var(--accent);
+}
+
+.art-accent-stroke {
+  stroke: var(--accent);
+}
+
+@media (hover: hover) {
+  .art-accent,
+  .art-accent-stroke {
+    opacity: 0.72;
+    transition: opacity 400ms ease;
+  }
+
+  .group:hover :is(.art-accent, .art-accent-stroke) {
+    opacity: 1;
+  }
+}
+
+/* Markers along the ScrollPath line, filled once the orb has passed. */
+.path-node {
+  fill: var(--canvas);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+
+  &.is-passed {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+}
+
+/* Hides the hero until HeroIntro animates it. If that never runs, the
+   animation below reveals everything after a few seconds. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    visibility: hidden;
+    animation: intro-failsafe 0s 4s forwards;
+  }
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: visible;
   }
 }
 

@@ -4,11 +4,13 @@ import { useRef } from "react";
 import { MOTION_OK, drawStrokes } from "@/lib/animations";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-const STROKES = "path, line, polyline, polygon, circle, ellipse, rect";
+const STROKES =
+  ":is(path, line, polyline, polygon, circle, ellipse, rect):not([data-static], [data-static] *)";
 
 /**
  * An inline <svg> whose strokes draw themselves when scrolled into view.
- * Pass `scrub` to tie the drawing to the scroll position instead.
+ * Pass `scrub` to tie the drawing to the scroll position instead. Shapes
+ * marked data-static, or inside a data-static group, are left alone.
  *
  * <DrawSvg viewBox="0 0 100 20" stroke="currentColor" fill="none">
  *   <path d="M0 10 H100" />

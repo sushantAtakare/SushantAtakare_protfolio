@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import ThemeProvider from "@/components/providers/ThemeProvider";
-import { site } from "@/data/site";
+import { profile } from "@/data/portfolio";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -16,16 +16,16 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const title = `${site.name} | ${site.roles.join(" and ")}`;
+const title = `${profile.name} | ${profile.roles.join(" and ")}`;
 
 export const metadata = {
-  title: { default: title, template: `%s | ${site.name}` },
-  description: site.description,
+  title: { default: title, template: `%s | ${profile.name}` },
+  description: profile.description,
   openGraph: {
     type: "website",
     title,
-    description: site.description,
-    siteName: site.name,
+    description: profile.description,
+    siteName: profile.name,
   },
 };
 
