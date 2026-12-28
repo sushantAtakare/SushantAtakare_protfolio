@@ -20,8 +20,11 @@
 @property --plate-near { syntax: "<color>"; inherits: true; initial-value: #ffffffe0; }
 @property --plate-far { syntax: "<color>"; inherits: true; initial-value: #d3dbe8a6; }
 @property --plate-edge { syntax: "<color>"; inherits: true; initial-value: #8d9bb099; }
+@property --path-trail { syntax: "<color>"; inherits: true; initial-value: #8290a8; }
 
 :root {
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
   --canvas: #f5f6f8;
   --glass: #ffffffa8;
   --glass-edge: #ffffffe6;
@@ -36,6 +39,7 @@
   --plate-near: #ffffffe0;
   --plate-far: #d3dbe8a6;
   --plate-edge: #8d9bb099;
+  --path-trail: #8290a8;
 }
 
 /* Tuned separately: surfaces lift by getting lighter, and the haze is dimmer. */
@@ -54,6 +58,7 @@
   --plate-near: #59657a80;
   --plate-far: #1b20298c;
   --plate-edge: #a9b8d04d;
+  --path-trail: #56627a;
 }
 
 /* ThemeToggle adds this class only while a theme change is in progress. */
@@ -63,7 +68,7 @@
   transition-property:
     --canvas, --glass, --glass-edge, --ink, --ink-muted, --ink-faint, --line,
     --line-strong, --accent, --shade, --haze, --plate-near, --plate-far,
-    --plate-edge;
+    --plate-edge, --path-trail;
 }
 
 /* Per-element colour transitions would trail behind the animating tokens. */
